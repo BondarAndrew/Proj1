@@ -6,15 +6,14 @@ const PROJECTS = {
   rise: {
     number: '008', name: 'RISE Café', type: 'Кафе',
     cover: 'img/Projects/rise-cover.webp',
-    coverPortrait: 'img/Projects/rise-cover-portrait.webp', // для планшета и телефона
-    // блок с информацией под обложкой (необязательный: нет info — блок скрыт)
+    coverPortrait: 'img/Projects/rise-cover-portrait.webp',
     info: {
       year: '2026',
       credits: [
-        { role: 'Дизайнери', names: ['Бондарь Ольга', 'Лазуренко Єлизавета'] },
+        { role: 'Дизайн', names: ['Бондарь Ольга', 'Лазуренко Єлизавета'] },
         { role: 'Креслення', names: ['Нестеренко Катерина'] },
         { role: '3D візуалізація', names: ['Лазарев Артем'] },
-        { role: 'Фотограф', names: ['Карєв Євген'] }
+        { role: 'Фото', names: ['Карєв Євген'] }
       ],
       text: [
         'Інтер’єр кафе побудований на поєднанні природних матеріалів, м’якого світла та живої зелені. Тепла фактура тонованої фанери створює камерний фон, а округлі форми меблів додають простору м’якості та невимушеності.',
@@ -65,14 +64,12 @@ const PROJECTS = {
   }
 };
 
-// Порядок проектов для блока «Наступний проєкт»: после последнего идёт первый
 const PROJECT_ORDER = ['rise', 'kandinsky', 'shidnytsia', 'grace', 'p55', 'f001', 'p22', 'lapki'];
 
 (function () {
   const id = new URLSearchParams(window.location.search).get('id');
   const project = PROJECTS[id];
 
-  // неизвестный проект — показываем страницу 404
   if (!project) {
     window.location.replace('404.html');
     return;
@@ -82,12 +79,10 @@ const PROJECT_ORDER = ['rise', 'kandinsky', 'shidnytsia', 'grace', 'p55', 'f001'
 
   const img = document.getElementById('projectCover');
   const hero = img.closest('.project-hero');
-  // запускаем анимацию появления, когда обложка загрузилась
   const showHero = () => hero.classList.add('ready');
   img.addEventListener('load', showHero);
   img.addEventListener('error', showHero);
 
-  // вертикальная обложка для планшета и телефона (необязательная)
   const portrait = document.getElementById('projectCoverPortrait');
   if (project.coverPortrait) portrait.srcset = project.coverPortrait;
   else portrait.remove();
@@ -98,7 +93,6 @@ const PROJECT_ORDER = ['rise', 'kandinsky', 'shidnytsia', 'grace', 'p55', 'f001'
 
   document.getElementById('projectCaption').textContent = project.name;
 
-  // блок с информацией под обложкой
   if (project.info) {
     const info = project.info;
     document.getElementById('projectYear').textContent = info.year + ' · ' + project.type;
@@ -129,7 +123,6 @@ const PROJECT_ORDER = ['rise', 'kandinsky', 'shidnytsia', 'grace', 'p55', 'f001'
     document.getElementById('projectAbout').hidden = false;
   }
 
-  // блок «Наступний проєкт»
   const nextId = PROJECT_ORDER[(PROJECT_ORDER.indexOf(id) + 1) % PROJECT_ORDER.length];
   const next = PROJECTS[nextId];
   if (next) {
@@ -141,7 +134,6 @@ const PROJECT_ORDER = ['rise', 'kandinsky', 'shidnytsia', 'grace', 'p55', 'f001'
     nextImg.alt = next.name;
   }
 
-  // галерея фотографий
   if (project.gallery && project.gallery.length) {
     const gallery = document.getElementById('projectGallery');
     project.gallery.forEach(photo => {

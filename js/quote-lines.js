@@ -6,7 +6,7 @@
   const svg = section && section.querySelector('.quote-lines');
   if (!section || !svg || !window.QUOTE_PATHS) return;
 
-  const W = 1440;          // размеры макета (viewBox)
+  const W = 1440;
   const H = 800;
   const NS = 'http://www.w3.org/2000/svg';
   svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
@@ -33,24 +33,21 @@
 
       const path = document.createElementNS(NS, 'path');
       path.setAttribute('d', d);
-      path.setAttribute('pathLength', '1');   // длина = 1, как в макете
+      path.setAttribute('pathLength', '1');
       path.style.strokeDasharray = '1 1';
       path.style.strokeDashoffset = String(dir);
       svg.appendChild(path);
       items.push({
         path,
         dir,
-        // чем дальше от центра начало линии, тем раньше она начнёт рисоваться
         start: (1 - Math.min(Math.max(dStart, dEnd) / maxDist, 1)) * 0.55
       });
     });
   }
 
-  // ---------- анимация по времени ----------
-  // запускается один раз, когда секция появляется на экране
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const TOTAL = 6000;      // общая длительность, мс
-  const DURATION = 0.45;   // доля общего времени на одну линию
+  const TOTAL = 6000;
+  const DURATION = 0.45;
   const easeInOut = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
   function draw(progress) {
@@ -60,16 +57,15 @@
     });
   }
 
-  // пока линии рисуются, весь узор слегка приближается к зрителю
-  const ZOOM_TO = 1.25;        // итоговое увеличение (1 = без приближения) — стало заметнее
-  const ZOOM_DURATION = 6000;  // мс — длительность самого приближения
+  const ZOOM_TO = 1.25;
+  const ZOOM_DURATION = 6000;
   const easeOut = t => 1 - Math.pow(1 - t, 2);
 
-  const HOLD = 4000;        // сколько узор «висит» готовым перед повтором, мс
-  const FADE = 800;         // плавное исчезновение перед повтором, мс
+  const HOLD = 4000;
+  const FADE = 800;
 
-  let visible = false;      // секция сейчас на экране
-  let waiting = false;      // повтор ждёт, пока секция снова появится
+  let visible = false;
+  let waiting = false;
 
   function play() {
     if (reduce) { draw(1); return; }
@@ -85,7 +81,6 @@
     requestAnimationFrame(frame);
   }
 
-  // после паузы узор плавно гаснет и рисуется заново
   function restart() {
     if (!visible) { waiting = true; return; }
     svg.style.transition = 'opacity ' + FADE + 'ms ease-in-out';

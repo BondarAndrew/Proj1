@@ -17,7 +17,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* учитываем фиксированную шапку 36px при переходе по якорям */
 section[id] {
   scroll-margin-top: 36px;
 }
@@ -25,7 +24,7 @@ section[id] {
 .services-section {
   background-color: #F2F2F2;
   color: #372920;
-  padding: 16px 0 40px 8px; /* тот же левый отступ (8px), что и в шапке — сетка колонок совпадает */
+  padding: 16px 0 40px 8px;
 }
 
 .services-title {
@@ -34,13 +33,13 @@ section[id] {
   font-size: 40px;
   line-height: 110%;
   letter-spacing: 0.01em;
-  margin-left: 8px; /* итого 16px от края, как у квадрата и везде на сайте */
+  margin-left: 8px;
   margin-bottom: 41px;
 }
 
 .services-section,
 .services-section * {
-  color: #372920; /* Twilight Bark */
+  color: #372920;
 }
 
 .services-list {
@@ -50,8 +49,8 @@ section[id] {
 .services-list::after {
   content: "";
   position: absolute;
-  left: 8px; /* +8px padding секции = 16px от края экрана, совпадает с .service-num */
-  right: 16px; /* совпадает с правым краем .service-side */
+  left: 8px;
+  right: 16px;
   bottom: 0;
   height: 1px;
   background: #E6DED6;
@@ -59,7 +58,7 @@ section[id] {
 
 .service-row {
   display: grid;
-  grid-template-columns: repeat(5, 1fr); /* та же сетка, что в шапке/про нас */
+  grid-template-columns: repeat(5, 1fr);
   column-gap: 0;
   padding: 14px 0;
   position: relative;
@@ -68,8 +67,8 @@ section[id] {
 .service-row::before {
   content: "";
   position: absolute;
-  left: 8px; /* +8px padding секции = 16px от края экрана, совпадает с .service-num */
-  right: 16px; /* совпадает с правым краем .service-side */
+  left: 8px;
+  right: 16px;
   top: 0;
   height: 1px;
   background: #E6DED6;
@@ -77,30 +76,28 @@ section[id] {
 
 .service-num {
   grid-column: 1;
-  align-self: start; /* не растягивается на высоту строки, даже когда "Детальніше" делает текст справа выше квадрата */
+  align-self: start;
   position: relative;
-  width: calc(100% - 20px); /* уже колонки — зазор 12px справа (как в макете) + 8px слева */
-  margin-left: 8px; /* итого 16px от края страницы, как у картинок в «Проєкти» */
+  width: calc(100% - 20px);
+  margin-left: 8px;
   aspect-ratio: 232 / 239;
-  container-type: inline-size; /* размеры текста внутри считаются от ширины квадрата */
+  container-type: inline-size;
   background-color: #E6DACF;
   font-family: 'Twid Grotesk', sans-serif;
   line-height: 110%;
   transition: background-color 0.4s ease-in-out;
 }
 
-/* номер: по центру, при ховере уезжает в левый верхний угол */
 .service-num-label {
   position: absolute;
-  font-size: 10.4cqw; /* cqw считается от ширины квадрата */
-  line-height: 1; /* без лишнего лидинга — top/left считаются от самой цифры, а не от строки */
+  font-size: 10.4cqw;
+  line-height: 1;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   transition: top 0.4s ease-in-out, left 0.4s ease-in-out, transform 0.4s ease-in-out;
 }
 
-/* описание: появляется внизу слева */
 .service-num-desc {
   position: absolute;
   left: 16px;
@@ -132,7 +129,7 @@ section[id] {
 
 .service-name {
   grid-column: 3;
-  margin-left: 2px; /* небольшой отступ от линии сетки */
+  margin-left: 2px;
   font-family: 'Twid Grotesk', sans-serif;
   font-weight: 400;
   font-size: 24px;
@@ -145,7 +142,7 @@ section[id] {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  margin-right: 16px; /* отступ от правого края страницы, теперь колонка сама доходит до края */
+  margin-right: 16px;
   font-family: 'Inter', sans-serif;
   font-size: 15px;
   line-height: 135%;
@@ -170,7 +167,6 @@ section[id] {
   }
 }
 
-/* «Детальніше»: раскрывающийся текст прямо под описанием услуги, над кнопкой */
 .service-detail {
   display: grid;
   grid-template-rows: 0fr;
@@ -194,18 +190,8 @@ section[id] {
   margin-top: 14px;
 }
 
-.service-detail-inner p:first-child {
-  margin-top: 14px;
-}
-
 .service-detail-inner p:last-child {
   margin-bottom: 14px;
-}
-
-html, body {
-  margin: 0;
-  padding: 0;
-  background: transparent;
 }
 
 html {
@@ -216,7 +202,6 @@ body {
   font-family: 'Twid Grotesk', sans-serif;
 }
 
-/* Main content spacing */
 main {
   padding-top: 36px;
 }
@@ -226,7 +211,7 @@ main {
   position: relative;
   width: 100%;
   height: calc(100vh - 36px);
-  height: calc(100dvh - 36px); /* на мобиле учитывает панели браузера, чтобы низ слайда не прятался под ними */
+  height: calc(100dvh - 36px);
   overflow: hidden;
 }
 
@@ -259,10 +244,6 @@ main {
   z-index: 10;
   opacity: 1;
   transition: opacity 0.8s ease-in-out;
-}
-
-.hero-caption {
-  left: 16px;
   color: #ffffff;
   font-family: 'Twid Grotesk', sans-serif;
   font-weight: 400;
@@ -271,7 +252,10 @@ main {
   line-height: 110%;
   letter-spacing: 0.01em;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-  transition: opacity 0.8s ease-in-out;
+}
+
+.hero-caption {
+  left: 16px;
 }
 
 .hero-caption .arrow {
@@ -280,27 +264,18 @@ main {
 
 .hero-counter {
   right: 16px;
-  color: #ffffff;
-  font-family: 'Twid Grotesk', sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  font-size: 40px;
-  line-height: 110%;
-  letter-spacing: 0.01em;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-  transition: opacity 0.8s ease-in-out;
 }
 
 /* Header styles */
 header {
-  background: #F2F2F2; /* пока что как фон сайта */
+  background: #F2F2F2;
   color: #372920;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   width: 100%;
-  z-index: 100; /* выше любого контента страницы (слайдер, подписи и т.п. тоже на z-index:10) */
+  z-index: 100;
 }
 
 .header-inner {
@@ -310,7 +285,7 @@ header {
   padding-left: 8px;
   align-items: center;
   width: 100%;
-  border-bottom: 1px solid #E5D8CF; /* нижний разделитель меню, как и боковые */
+  border-bottom: 1px solid #E5D8CF;
 }
 
 .header-inner > * {
@@ -318,7 +293,7 @@ header {
 }
 
 .header-inner > * + * {
-  border-left: 1px solid #E5D8CF; /* вертикальный разделитель между пунктами меню */
+  border-left: 1px solid #E5D8CF;
 }
 
 .logo {
@@ -356,11 +331,6 @@ header {
   padding-right: 9px;
   transition: background-color 0.25s ease-in-out;
   justify-self: stretch;
-}
-
-.nav-item:visited {
-  color: #372920;
-  text-decoration: none;
 }
 
 .nav-item.active {
@@ -424,7 +394,7 @@ header {
   top: 36px;
   left: 0;
   right: 0;
-  background: #F2F2F2; /* пока что как фон сайта */
+  background: #F2F2F2;
   padding: 20px;
   flex-direction: column;
   gap: 16px;
@@ -468,7 +438,7 @@ header {
   min-width: 480px;
   height: 100vh;
   height: 100dvh;
-  background: #F2F2F2; /* фон как у сайта */
+  background: #F2F2F2;
   transform: translateX(100%);
   transition: transform 0.5s ease-in-out;
   display: flex;
@@ -484,7 +454,7 @@ header {
   justify-content: space-between;
   align-items: center;
   height: 36px;
-  padding: 0 12px; /* 12px слева/справа до текста, как в макете */
+  padding: 0 12px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
   flex-shrink: 0;
 }
@@ -511,9 +481,9 @@ header {
 }
 
 .contact-panel-body {
-  padding-top: 26.2%; /* 236px от верха панели (со включённой шапкой 36px) при высоте макета 800px */
-  padding-bottom: 40px; /* небольшой запас; большой нижний отступ давал лишний скролл */
-  padding-left: 21.04%; /* 151.5px при ширине панели 720px */
+  padding-top: 26.2%;
+  padding-bottom: 40px;
+  padding-left: 21.04%;
   padding-right: 21.04%;
   display: flex;
   flex-direction: column;
@@ -573,7 +543,6 @@ header {
   }
 }
 
-/* почта без подчёркивания (в футере и в панели контактов) */
 .contact-value a[href^="mailto:"],
 .footer-value a[href^="mailto:"] {
   border-bottom: none;
@@ -581,21 +550,10 @@ header {
 }
 
 .contact-value a.contact-map-link {
-  color: #372920;
-  text-decoration: none;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 1px;
-  transition: opacity 0.2s ease;
   align-self: flex-start;
   display: inline-block;
   width: auto;
   margin-top: 4px;
-}
-
-@media (hover: hover) {
-  .contact-value a.contact-map-link:hover {
-    opacity: 0.7;
-  }
 }
 
 /* About Section styles */
@@ -603,11 +561,11 @@ header {
   background-color: #F2F2F2;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 16px 0 16px 8px; /* тот же отступ слева (8px), что и у шапки — контент садится на сетку меню */
+  padding: 16px 0 16px 8px;
   display: flex;
   flex-direction: column;
   gap: 0;
-  --video-h: calc(((100vw - 8px) / 5) * 148 / 217); /* высота видео = высота при ширине в 1 колонку сетки */
+  --video-h: calc(((100vw - 8px) / 5) * 148 / 217);
 }
 
 .about-block {
@@ -624,48 +582,45 @@ header {
 
 .about-block-1 {
   display: grid;
-  grid-template-columns: repeat(5, 1fr); /* та же сетка, что в шапке (5 колонок от того же левого края) */
+  grid-template-columns: repeat(5, 1fr);
   column-gap: 0;
   max-width: none;
   width: 100%;
   margin: 0;
 }
 
-.about-block-1 .about-title-wrap {
-  grid-column: 1 / 4; /* колонки 1–3, как «BON… Проєкти» в шапке */
-}
-
 /* Блок 1 растянут вниз до уровня фото (+ высота видео), чтобы видео
    липло к экрану и отлипало, когда окажется на одном уровне с фото */
 .about-block-1 .about-title-wrap {
+  grid-column: 1 / 4;
   padding-bottom: calc(320px + var(--video-h));
 }
 
 .about-block-2 {
   display: grid;
-  grid-template-columns: repeat(5, 1fr); /* та же сетка, что в шапке */
+  grid-template-columns: repeat(5, 1fr);
   column-gap: 0;
   max-width: none;
-  margin-top: calc(-320px - var(--video-h)); /* поднимаем на растянутую часть блока 1 */
+  margin-top: calc(-320px - var(--video-h));
 }
 
 .about-block-2 .about-text-group {
-  grid-column: 2 / 4; /* колонка «Про нас», как в шапке */
+  grid-column: 2 / 4;
   margin-left: 0;
-  margin-top: 80px; /* отступ от заголовка до 1-го абзаца */
-  width: 290px; /* фикс. ширина под шрифт 15px: 1-й абзац в 3 строки */
+  margin-top: 80px;
+  width: 290px;
 }
 
 .about-block-2 .about-img-large {
-  grid-column: 4; /* колонка «Послуги», как в шапке (тут фото стільця) */
-  width: calc(100% - 9px); /* картинка чуть уже колонки — зазор со стороны видео */
+  grid-column: 4;
+  width: calc(100% - 9px);
   aspect-ratio: 280 / 360;
   object-fit: cover;
-  margin-top: 341px; /* 80px + 1-й абзац (3 строки ≈ 61px) + 24px gap + 176px — верх фото на уровне верха 2-го абзаца */
+  margin-top: 341px;
 }
 
 .about-title-wrap {
-  margin-left: 8px; /* итого 16px от края (8px секции + 8px сюда) */
+  margin-left: 8px;
   padding-left: 0;
   margin-top: 0;
 }
@@ -695,17 +650,17 @@ header {
   max-width: none;
 }
 
-/* Рельса для липкого видео: тянется от верха блока до уровня фото */
 .about-video-rail {
-  grid-column: 5; /* колонка «Контакти», как в шапке (тут видео с девушками) */
+  grid-column: 5;
   align-self: stretch;
-  margin-left: 8px; /* небольшой зазор со стороны фото стільця */
-  margin-right: 16px; /* отступ от правого края страницы, как везде на сайте кроме хедера */
+  margin-left: 8px;
+  margin-right: 16px;
+  padding-top: 10px;
 }
 
 .about-video-small {
   position: sticky;
-  top: 36px; /* высота шапки — при скролле видео прилипает к ней вплотную, без зазора */
+  top: 36px;
   width: 100%;
   aspect-ratio: 217 / 148;
   height: auto;
@@ -728,7 +683,7 @@ header {
 }
 
 .about-text-group .about-text:nth-child(2) {
-  margin-top: 176px; /* 24px gap + 176px = 200px между 1-м и 2-м абзацем */
+  margin-top: 176px;
 }
 
 /* Projects Section styles */
@@ -753,7 +708,6 @@ header {
   letter-spacing: 0.01em;
 }
 
-/* Дополнительные проекты: раскрываются по кнопке «Всі проєкти» */
 .projects-extra {
   display: grid;
   grid-template-rows: 0fr;
@@ -778,13 +732,13 @@ header {
 .projects-more.hidden {
   display: none;
 }
-/* Кнопки «Всі проєкти» / «Приховати»: строка без заливки — текст слева, кружок справа, тонкая линия снизу */
+
 .projects-more {
   display: flex;
   justify-content: space-between;
   align-items: center;
   height: 48px;
-  margin-top: 56px; /* как row-gap между проектами */
+  margin-top: 56px;
   padding: 0 8px;
   border-bottom: 1px solid #E6DED6;
   color: #372920;
@@ -796,7 +750,6 @@ header {
   transition: background-color 0.25s ease-in-out, border-color 0.25s ease-in-out;
 }
 
-/* кружок и черта берут цвет текста, чтобы читаться и на тёмном фоне */
 .projects-more .nav-dot circle {
   stroke: #775F53;
   fill: #775F53;
@@ -807,7 +760,6 @@ header {
   fill: #775F53;
 }
 
-/* наведение как у пунктов шапки: светлая заливка и закрашенный кружок */
 @media (hover: hover) {
   .projects-more:hover {
     background-color: #E5D8CF;
@@ -831,25 +783,28 @@ header {
   gap: 12px;
   color: inherit;
   text-decoration: none;
+  pointer-events: none; /* пустое место карточки (справа от подписи, зазоры) не реагирует на ховер и клик */
 }
 
-/* подпись над фото: 008 · RISE Café · Кафе */
+.project-info,
+.project-media {
+  pointer-events: auto;
+}
+
 .project-info {
+  align-self: flex-start;
   display: flex;
   gap: 8px;
   font-family: 'Inter', sans-serif;
   font-size: 15px;
   line-height: 135%;
   letter-spacing: -0.01em;
+  color: #372920;
 }
 
 .project-info span + span::before {
   content: '·';
   margin-right: 8px;
-}
-
-.project-info {
-  color: #372920; /* Twilight Bark */
 }
 
 .project-media {
@@ -874,14 +829,14 @@ header {
 .faq-section {
   background-color: #F2F2F2;
   color: #372920;
-  padding: 88px 0 160px 8px; /* тот же левый отступ, что у шапки — сетка совпадает */
+  padding: 88px 0 160px 8px;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   column-gap: 0;
 }
 
 .faq-inner {
-  grid-column: 2 / 5; /* колонки «Про нас»–«Послуги», справа упирается в начало «Контакти» */
+  grid-column: 2 / 5;
 }
 
 .faq-title {
@@ -935,7 +890,6 @@ header {
   content: '−';
 }
 
-/* ответ раскрывается плавно */
 .faq-a {
   display: grid;
   grid-template-rows: 0fr;
@@ -969,7 +923,6 @@ header {
   color: #372920;
 }
 
-/* нумерованный список внутри ответа FAQ */
 .faq-a-inner ol {
   max-width: 66%;
   margin: 0 0 14px 20px;
@@ -1010,7 +963,7 @@ header {
 
 .quote-lines path {
   fill: none;
-  /* как в макете: обводка #372920 с прозрачностью 0.5 в группе с прозрачностью 0.2 */
+
   stroke: #372920;
   stroke-opacity: 0.1;
   stroke-width: 1;
@@ -1026,13 +979,13 @@ header {
   font-size: clamp(22px, 2.4vw, 48px);
   line-height: 130%;
   letter-spacing: -0.01em;
-  padding: 0 16px; /* защита от касания краёв на узких десктопных окнах */
+  padding: 0 16px;
 }
 
 /* Project page: обложка проекта на весь экран */
 .project-hero {
   position: relative;
-  /* отступ под фиксированной шапкой уже задаёт main { padding-top: 36px } */
+
   height: calc(100vh - 36px);
   height: calc(100dvh - 36px);
   overflow: hidden;
@@ -1049,7 +1002,7 @@ header {
   height: 100%;
   object-fit: cover;
   display: block;
-  /* лёгкое появление: обложка проявляется и чуть «отъезжает» назад */
+
   opacity: 0;
   transform: scale(1.04);
   transition: opacity 1s ease, transform 1.6s cubic-bezier(0.2, 0.6, 0.2, 1);
@@ -1071,7 +1024,6 @@ header {
   transform: none;
 }
 
-/* плавный уход главной страницы при переходе на проект */
 body.leaving {
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -1104,7 +1056,7 @@ body.leaving {
 /* Project page: информация о проекте (год, авторы, описание) */
 .project-about {
   display: grid;
-  grid-template-columns: 1fr 1fr; /* те же 2 колонки, что у галереи фото ниже */
+  grid-template-columns: 1fr 1fr;
   column-gap: 12px;
   padding: 16px 16px 240px;
   background-color: #F2F2F2;
@@ -1131,11 +1083,6 @@ body.leaving {
   font-weight: 500;
 }
 
-.project-about-text {
-  /* без max-width и своих отступов — тянется на всю колонку,
-     ту же ширину, что и фото в .project-gallery ниже */
-}
-
 .project-about-text p {
   margin-bottom: 13px;
 }
@@ -1145,7 +1092,7 @@ body.leaving {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  padding: 0 16px; /* без нижнего отступа: линии следующей секции «вылезают» прямо из последнего фото */
+  padding: 0 16px;
   background-color: #F2F2F2;
 }
 
@@ -1159,7 +1106,7 @@ body.leaving {
   height: auto;
   aspect-ratio: 696 / 800;
   object-fit: cover;
-  background-color: #E5D8CF; /* пока фото грузится */
+  background-color: #E5D8CF;
 }
 
 .project-photo.wide {
@@ -1241,9 +1188,9 @@ body.leaving {
 .site-footer {
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - 36px); /* минус высота фиксированной шапки, чтобы она не закрывала верх футера */
+  min-height: calc(100vh - 36px);
   min-height: calc(100dvh - 36px);
-  padding: 16px 0 0 8px; /* тот же левый отступ, что у шапки — сетка совпадает */
+  padding: 16px 0 0 8px;
   overflow: hidden;
   background-color: #E5D8CF;
   color: #372920;
@@ -1255,20 +1202,20 @@ body.leaving {
 
 .footer-top {
   display: grid;
-  grid-template-columns: repeat(5, 1fr); /* та же сетка, что в шапке */
+  grid-template-columns: repeat(5, 1fr);
   column-gap: 0;
 }
 
 .footer-left {
-  grid-column: 1 / 4; /* колонки «BON»–«Проєкти» */
-  margin-left: 8px; /* итого 16px от левого края страницы */
+  grid-column: 1 / 4;
+  margin-left: 8px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
 .footer-info {
-  grid-column: 4 / 6; /* колонки «Послуги»–«Контакти» */
+  grid-column: 4 / 6;
 }
 
 .footer-title {
@@ -1277,11 +1224,11 @@ body.leaving {
   font-size: 40px;
   line-height: 110%;
   letter-spacing: 0.01em;
-  max-width: 83.333%; /* 2 колонки («BON» + «Про нас») + половина «Проєкти» из .footer-left; переносится само */
+  max-width: 83.333%;
 }
 
 .footer-title-break-tablet {
-  display: none; /* на десктопе перенос только после «Матеріал.» (footer-title-break-desktop) */
+  display: none;
 }
 
 .footer-copy,
@@ -1307,7 +1254,7 @@ body.leaving {
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
-  margin-right: 16px; /* отступ от правого края страницы, не сдвигая границу колонок */
+  margin-right: 16px;
 }
 
 .footer-value a {
@@ -1330,8 +1277,8 @@ body.leaving {
   flex: 1;
   min-height: 260px;
   margin-top: 32px;
-  margin-left: 8px; /* буква B — итого 16px от левого края */
-  margin-right: 16px; /* буква N не должна упираться в край страницы */
+  margin-left: 8px;
+  margin-right: 16px;
 }
 
 .footer-letter {
@@ -1363,14 +1310,12 @@ body.leaving {
   animation-name: letter-down;
 }
 
-/* B и N: снизу -> наверх (на уровень буквы O) -> обратно */
 @keyframes letter-up {
   0%, 4%    { top: calc(100% - 1em); }
   46%, 54%  { top: 0; }
   96%, 100% { top: calc(100% - 1em); }
 }
 
-/* O: сверху -> вниз (на уровень букв B и N) -> обратно */
 @keyframes letter-down {
   0%, 4%    { top: 0; }
   46%, 54%  { top: calc(100% - 1em); }
@@ -1432,7 +1377,7 @@ body.leaving {
    а B и N прыгают снизу на уровень O, затем в самый верх и обратно вниз. */
 .error-main {
   position: relative;
-  --o-top: calc(44vh - 36px); /* высота буквы O (на её уровень прыгают B и N) */
+  --o-top: calc(44vh - 36px);
 }
 
 .error-text {
@@ -1442,13 +1387,13 @@ body.leaving {
 
 .error-main .footer-letters {
   position: absolute;
-  top: 36px;              /* под шапкой */
+  top: 36px;
   left: 0;
   right: 0;
   bottom: 0;
   margin-top: 0;
-  margin-left: 16px;  /* буква B — 16px от левого края экрана */
-  margin-right: 16px; /* буква N — 16px от правого края экрана */
+  margin-left: 16px;
+  margin-right: 16px;
   min-height: 0;
 }
 
@@ -1468,11 +1413,11 @@ body.leaving {
 }
 
 @keyframes error-letter-jump {
-  0%, 1%    { top: calc(100% - 1em); }   /* внизу */
-  21%, 24%  { top: var(--o-top); }  /* вверх: на уровне буквы O */
-  43%, 47%  { top: 8px; }                /* в самом верху */
-  66%, 69%  { top: var(--o-top); }  /* вниз: снова на уровне буквы O */
-  91%, 100% { top: calc(100% - 1em); }   /* и только потом в самый низ */
+  0%, 1%    { top: calc(100% - 1em); }
+  21%, 24%  { top: var(--o-top); }
+  43%, 47%  { top: 8px; }
+  66%, 69%  { top: var(--o-top); }
+  91%, 100% { top: calc(100% - 1em); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1482,7 +1427,6 @@ body.leaving {
   }
 }
 
-/* 404 на планшете и телефоне: текст на ~21% высоты экрана, O чуть ниже середины, буквы крупнее */
 @media (max-width: 1024px) {
   .error-main {
     padding-top: 20.5vh;
@@ -1499,7 +1443,7 @@ body.leaving {
     font-size: 21vw;
   }
 }
-/* Уведомление «скопировано» (появляется снизу по центру) */
+
 .copy-toast {
   position: fixed;
   left: 50%;
@@ -1507,7 +1451,7 @@ body.leaving {
   z-index: 3000;
   max-width: calc(100% - 32px);
   padding: 12px 20px;
-  border-radius: 999px; /* полностью закруглённая «таблетка» */
+  border-radius: 999px;
   background-color: #372920;
   color: #FAF4F0;
   font-family: 'Inter', sans-serif;
@@ -1529,7 +1473,6 @@ body.leaving {
   transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0s;
 }
 
-/* Лёгкое проявление блоков при скролле (класс добавляется из main.js) */
 .reveal {
   opacity: 0;
   transform: translateY(18px);
@@ -1548,7 +1491,6 @@ body.leaving {
     font-size: clamp(28px, 4.2vw, 40px);
   }
 
-  /* Контактная панель на планшете: шире (70% экрана), контент начинается на 210px сверху */
   .contact-panel {
     width: 70.5vw;
     min-width: 0;
@@ -1561,11 +1503,6 @@ body.leaving {
   }
 }
 
-/* Услуги на планшете (769–1200px): растянутая десктопная сетка из 5 колонок
-   на этой ширине ломается (текст наезжает на "Детальніше"), поэтому
-   карточка превращается в "квадрат слева + текст справа", без ховера —
-   номер и описание видны сразу. Боковые отступы те же 16px, что и везде
-   на сайте (шапка, "Всі проєкти", карточки проєктів). */
 @media (max-width: 1200px) and (min-width: 769px) {
   .services-section {
     padding: 16px 16px 40px;
@@ -1573,23 +1510,23 @@ body.leaving {
 
   .service-row::before,
   .services-list::after {
-    left: 0; /* секция уже даёт 16px по бокам, доп. инсет не нужен */
+    left: 0;
     right: 0;
   }
 
   .service-row {
-    grid-template-columns: 210px 1fr; /* квадрат фиксированной ширины — не ужимается при сужении экрана */
-    grid-template-rows: auto auto; /* явно 2 строки — иначе "1 / -1" не захватывает вторую */
+    grid-template-columns: 210px 1fr;
+    grid-template-rows: auto auto;
     column-gap: 24px;
   }
 
   .service-num {
     grid-column: 1;
     grid-row: 1 / 3;
-    align-self: start; /* квадрат держит свой размер, а не тянется по тексту */
-    width: 100%; /* 100% от фиксированной колонки 210px — сам квадрат не меняется, ужимается всё остальное */
+    align-self: start;
+    width: 100%;
     margin-left: 0;
-    aspect-ratio: 175 / 193; /* те же пропорции, что и в макете */
+    aspect-ratio: 175 / 193;
   }
 
   .service-row:nth-child(1) .service-num { background-color: #B3B495; }
@@ -1622,16 +1559,12 @@ body.leaving {
     margin-right: 0;
   }
 
-  /* "Детальніше" по ширине и позиции точно повторяет видео в "Про нас":
-     та же формула ширины 5-й колонки той сетки (calc в .about-section),
-     правый край — те же 16px от края экрана, что и у видео */
   .service-more {
     align-self: flex-end;
     width: calc((100vw - 8px) / 5 - 24px);
     gap: 16px;
   }
 
-  /* при сужении заголовок футера переносится в 3 строки вместо десктопных 2-х */
   .footer-title-break-tablet {
     display: inline;
   }
@@ -1643,8 +1576,7 @@ body.leaving {
 
 /* Mobile styles */
 @media (max-width: 768px) {
-  /* Подпись слайдера не должна наезжать на счётчик: она занимает не больше 72% ширины
-     и при необходимости переносится на вторую строку */
+
   .hero-caption {
     max-width: 72%;
     font-size: 30px;
@@ -1658,7 +1590,7 @@ body.leaving {
      Порядок: заголовок, 1-й абзац, видео (по центру), 2-й и 3-й абзацы, фото на всю ширину.
      Блоки «растворены» через display: contents, чтобы переставить элементы через order. */
   .about-section {
-    padding: 16px 16px 60px; /* 60px снизу под фото, итого 120px вместе с отступом сверху у «Наші проєкти» */
+    padding: 16px 16px 60px;
     min-height: 0;
   }
 
@@ -1671,7 +1603,7 @@ body.leaving {
   .about-block-1 .about-title-wrap {
     order: 1;
     padding-bottom: 0;
-    margin-left: 0; /* на мобиле хватает padding секции (16px) */
+    margin-left: 0;
   }
 
   .about-title {
@@ -1692,8 +1624,9 @@ body.leaving {
     width: 50%;
     align-self: center;
     margin-top: 90px;
-    margin-left: 0; /* десктопные зазоры тут не нужны */
+    margin-left: 0;
     margin-right: 0;
+    padding-top: 0;
   }
 
   .about-video-small {
@@ -1717,7 +1650,7 @@ body.leaving {
   }
 
   .projects-section {
-    padding: 60px 20px 80px; /* 60px сверху, итого 120px вместе с отступом снизу у фото */
+    padding: 60px 20px 80px;
   }
 
   .projects-title,
@@ -1726,18 +1659,16 @@ body.leaving {
   }
 
   .services-title {
-    margin-left: 0; /* на мобиле хватает padding секции (16px) */
+    margin-left: 0;
   }
 
-  /* Услуги на телефоне: цветной блок с номером и описанием (всегда в «ховер»-виде),
-     под ним название, текст и «Детальніше +» */
   .services-section {
-    padding: 16px 16px 60px; /* 60px снизу, итого 120px вместе с отступом сверху у FAQ */
+    padding: 16px 16px 60px;
   }
 
   .service-row::before,
   .services-list::after {
-    left: 0; /* на мобиле секция уже даёт 16px по бокам, доп. инсет не нужен */
+    left: 0;
     right: 0;
   }
 
@@ -1755,7 +1686,7 @@ body.leaving {
 
   .service-num {
     max-width: none;
-    width: 100%; /* на мобиле зазор из десктопа не нужен */
+    width: 100%;
     margin-left: 0;
     aspect-ratio: 253 / 141;
   }
@@ -1785,16 +1716,16 @@ body.leaving {
 
   .service-side {
     margin-top: 10px;
-    margin-right: 0; /* на мобиле десктопный зазор от края не нужен, тут свой padding у секции */
+    margin-right: 0;
   }
 
   .service-more {
-    margin-top: 20px; /* + существующий gap:14px у .service-side (дважды, через пустой .service-detail) = 48px итого */
+    margin-top: 20px;
   }
 
   .faq-section {
-    display: block; /* десктопную сетку на мобиле не используем */
-    padding: 60px 20px 60px; /* 60px сверху и снизу — итого 120px с соседними секциями */
+    display: block;
+    padding: 60px 20px 60px;
   }
 
   .faq-inner {
@@ -1820,26 +1751,23 @@ body.leaving {
     grid-template-columns: 1fr;
     row-gap: 32px;
     min-height: 0;
-    padding: 20px 16px 150px; /* 16px слева — совпадает с отступом заголовка проекта в hero; 150px снизу до галереї */
+    padding: 20px 16px 150px;
   }
 
   .project-about-text {
-    margin-top: 19px; /* + row-gap:32px + margin-bottom:13px последнего credit = 64px итого */
+    margin-top: 19px;
   }
 
-  /* фото проекта идут в один столбец */
   .project-gallery {
     grid-template-columns: 1fr;
     gap: 12px;
     padding: 0 16px;
   }
 
-  /* Футер на телефоне: заголовок, контакты в две колонки, копирайт в две колонки, буквы */
   .site-footer {
     padding: 16px 16px 0;
   }
 
-  /* «растворяем» обёртки, чтобы расставить элементы через order */
   .footer-top,
   .footer-left {
     display: contents;
@@ -1853,7 +1781,7 @@ body.leaving {
   .footer-info {
     order: 2;
     margin-top: 50px;
-    margin-right: 0; /* на мобиле хватает padding секции */
+    margin-right: 0;
   }
 
   .footer-row {
@@ -1861,13 +1789,12 @@ body.leaving {
     margin-bottom: 24px;
   }
 
-  /* на телефоне строки адреса нет */
   .footer-row:nth-child(3) {
     display: none;
   }
 
   .footer-value {
-    margin-right: 0; /* на мобиле хватает padding секции */
+    margin-right: 0;
   }
 
   .footer-row:last-child {
@@ -1889,7 +1816,7 @@ body.leaving {
     order: 4;
     min-height: 320px;
     margin-top: 40px;
-    margin-left: 0; /* на мобиле хватает padding секции */
+    margin-left: 0;
     margin-right: 0;
   }
 
@@ -1903,7 +1830,7 @@ body.leaving {
 
   .service-side {
     max-width: none;
-    gap: 14px; /* «Детальніше» ближе к своему тексту, чем к следующему блоку */
+    gap: 14px;
   }
 
   .projects-grid {
@@ -1916,13 +1843,12 @@ body.leaving {
   }
 
   .projects-more {
-    margin-top: 40px; /* как row-gap между проектами */
+    margin-top: 40px;
   }
 
-  /* Шапка на телефоне: слева логотип, справа кнопка «Меню +» (правая половина) */
   .header-inner {
     grid-template-columns: 1fr;
-    padding-left: 8px; /* как в макете — 8px от края до логотипа */
+    padding-left: 8px;
   }
 
   .logo {
@@ -1956,7 +1882,6 @@ body.leaving {
     color: #372920;
   }
 
-  /* три полоски заменены подписью «Меню» и плюсом/минусом */
   .burger-menu span {
     display: none;
   }
@@ -1973,13 +1898,12 @@ body.leaving {
     content: '−';
   }
 
-  /* Выпадающее меню: строки на всю ширину, справа кружок */
   .mobile-menu {
     top: 36px;
     padding: 0;
     gap: 0;
     background: #F2F2F2;
-    /* плавное появление: меню всегда в разметке, а показывается прозрачностью */
+
     display: flex;
     visibility: hidden;
     opacity: 0;
@@ -2033,7 +1957,6 @@ body.leaving {
     }
   }
 
-  /* затемнение страницы под открытым меню */
   .mobile-menu::after {
     content: '';
     position: absolute;
@@ -2062,7 +1985,6 @@ body.leaving {
     font-size: 15px;
   }
 
-  /* подпись слева, значение начинается ровно с середины экрана */
   .contact-row {
     gap: 16px;
     margin-bottom: 24px;

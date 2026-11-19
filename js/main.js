@@ -1,6 +1,4 @@
-// JavaScript файл для интерактивности
 
-// Мобильное меню
 const burgerMenu = document.querySelector('.burger-menu');
 const mobileMenu = document.querySelector('.mobile-menu');
 
@@ -10,14 +8,12 @@ if (burgerMenu && mobileMenu) {
     mobileMenu.classList.toggle('active');
   });
 
-  // Закрытие меню при клике на затемнённую область под ним
   mobileMenu.addEventListener('click', (e) => {
     if (e.target !== mobileMenu) return;
     burgerMenu.classList.remove('active');
     mobileMenu.classList.remove('active');
   });
 
-  // Закрытие меню при клике на ссылку
   const menuLinks = mobileMenu.querySelectorAll('.nav-item');
   menuLinks.forEach(link => {
     link.addEventListener('click', () => {
@@ -27,8 +23,6 @@ if (burgerMenu && mobileMenu) {
   });
 }
 
-
-// Видео в блоке «Про нас» играет только пока оно видно на экране
 const aboutVideo = document.querySelector('.about-video-small');
 if (aboutVideo && 'IntersectionObserver' in window) {
   new IntersectionObserver(entries => {
@@ -39,7 +33,6 @@ if (aboutVideo && 'IntersectionObserver' in window) {
   }).observe(aboutVideo);
 }
 
-// Hero Slider (Swiper — см. swiper@11 в <head>/перед main.js)
 const heroSliderEl = document.querySelector('.hero-slider');
 const counterEl = document.querySelector('.hero-counter');
 const captionEl = document.getElementById('heroCaption');
@@ -55,7 +48,7 @@ if (heroSliderEl && counterEl && captionEl && currentCounter && typeof Swiper !=
   new Swiper(heroSliderEl, {
     loop: true,
     speed: 1200,
-    allowTouchMove: false, // слайды листаются только автоплеем, вручную — нельзя
+    allowTouchMove: false,
     autoplay: {
       delay: 3000,
       disableOnInteraction: false,
@@ -75,7 +68,6 @@ if (heroSliderEl && counterEl && captionEl && currentCounter && typeof Swiper !=
   });
 }
 
-// Contact Panel
 const contactTriggers = document.querySelectorAll('.nav-item.contacts');
 const overlay = document.getElementById('contactOverlay');
 const panel = document.getElementById('contactPanel');
@@ -98,12 +90,10 @@ if (contactTriggers.length > 0 && overlay && panel && closeBtn) {
   closeBtn.addEventListener('click', closePanel);
 
   overlay.addEventListener('click', (e) => {
-    // закрываем, только если клик именно по overlay (фону), а не по самой панели
     if (e.target === overlay) closePanel();
   });
 }
 
-// Раскрытие/сворачивание дополнительных проектов
 const projectsMore = document.getElementById('projectsMore');
 const projectsHide = document.getElementById('projectsHide');
 const projectsExtra = document.getElementById('projectsExtra');
@@ -123,14 +113,11 @@ if (projectsMore && projectsHide && projectsExtra) {
     projectsMore.setAttribute('aria-expanded', 'false');
     projectsHide.classList.add('hidden');
     projectsMore.classList.remove('hidden');
-    // возвращаемся к началу секции, чтобы страница не «прыгала» при сворачивании
     document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
   });
 }
 
-// Клик по логотипу: плавно возвращаемся на главную (в начало страницы)
 const logoLink = document.querySelector('.logo-link');
-// на других страницах (например, 404) логотип работает как обычная ссылка
 if (logoLink && document.querySelector('.hero-slider')) {
   logoLink.addEventListener('click', (e) => {
     e.preventDefault();
@@ -138,7 +125,6 @@ if (logoLink && document.querySelector('.hero-slider')) {
   });
 }
 
-// Клик по почте: адрес копируется в буфер обмена, внизу появляется уведомление
 const copyToast = document.createElement('div');
 copyToast.className = 'copy-toast';
 copyToast.setAttribute('role', 'status');
@@ -177,17 +163,14 @@ document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
     e.preventDefault();
     const email = link.getAttribute('href').replace('mailto:', '');
     copyText(email).then(showCopyToast).catch(() => {
-      // если скопировать не удалось, открываем почтовую программу как обычно
       window.location.href = link.href;
     });
   });
 });
 
-// Переход на страницу проекта: главная плавно гаснет, потом открывается проект
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.querySelectorAll('.project-card, .next-project').forEach(card => {
     card.addEventListener('click', (e) => {
-      // обычный клик; с Ctrl/Cmd/Shift ссылка открывается как всегда
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
       let navigated = false;
@@ -203,11 +186,9 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.body.classList.add('leaving');
     });
   });
-  // при возврате кнопкой «Назад» страница не должна остаться погашенной
   window.addEventListener('pageshow', () => document.body.classList.remove('leaving'));
 }
 
-// Лёгкое проявление блоков при скролле
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const revealTargets = document.querySelectorAll(
     '.about-title-wrap, .about-text-group, .about-img-large, .projects-head, ' +
@@ -224,7 +205,6 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 
   revealTargets.forEach(el => {
     el.classList.add('reveal');
-    // карточки в одном ряду появляются с небольшой задержкой друг за другом
     if (el.classList.contains('project-card')) {
       const index = Array.prototype.indexOf.call(el.parentNode.children, el);
       el.style.transitionDelay = (index % 2) * 0.1 + 's';
@@ -233,7 +213,6 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   });
 }
 
-// Услуги: «Детальніше» раскрывает текст под описанием (у услуг без текста ссылка ничего не делает)
 document.querySelectorAll('.service-row').forEach(row => {
   const more = row.querySelector('.service-more');
   const detail = row.querySelector('.service-detail');
@@ -246,7 +225,6 @@ document.querySelectorAll('.service-row').forEach(row => {
   });
 });
 
-// FAQ: аккордеон (одновременно открыт один вопрос)
 const faqItems = document.querySelectorAll('.faq-item');
 
 faqItems.forEach(item => {

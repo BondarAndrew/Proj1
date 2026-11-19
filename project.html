@@ -83,17 +83,14 @@
     </header>
 
     <main>
-        <!-- 1. Обложка проекта на весь экран -->
         <section class="project-hero">
             <picture>
-                <!-- на планшете и телефоне — вертикальная версия обложки (если есть) -->
                 <source id="projectCoverPortrait" media="(max-width: 1024px)" srcset="">
                 <img id="projectCover" src="" alt="">
             </picture>
             <div class="hero-caption" id="projectCaption"></div>
         </section>
 
-        <!-- 2. Информация о проекте: год, тип, авторы и описание -->
         <section class="project-about" id="projectAbout" hidden>
             <div class="project-about-meta">
                 <p class="project-about-year" id="projectYear"></p>
@@ -101,10 +98,8 @@
             </div>
             <div class="project-about-text" id="projectText"></div>
         </section>
-        <!-- 3. Фотографии проекта (заполняются из gallery в js/project.js) -->
         <section class="project-gallery" id="projectGallery" hidden></section>
 
-        <!-- 4. Следующий проект (заполняется в js/project.js по порядку PROJECT_ORDER) -->
         <section class="next-project-section">
             <a class="next-project" id="nextProject" href="index.html#projects">
                 <div class="next-project-head">
@@ -118,7 +113,6 @@
             </a>
         </section>
 
-        <!-- 5. Цитата с рисующимися линиями (та же секция, что на главной; логика в js/quote-lines.js) -->
         <section class="quote-section" id="quote">
             <div class="quote-sticky">
                 <svg class="quote-lines" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
@@ -126,7 +120,6 @@
             </div>
         </section>
 
-        <!-- Дальше сюда добавляются остальные секции проекта -->
     </main>
 
     <footer class="site-footer">
