@@ -68,7 +68,7 @@ const PROJECT_ORDER = ['rise', 'kandinsky', 'shidnytsia', 'grace', 'p55', 'f001'
 
 (function () {
   const id = new URLSearchParams(window.location.search).get('id');
-  const project = PROJECTS[id];
+  const project = Object.prototype.hasOwnProperty.call(PROJECTS, id) ? PROJECTS[id] : null;
 
   if (!project) {
     window.location.replace('404.html');

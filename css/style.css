@@ -226,6 +226,10 @@ main {
   object-fit: cover;
 }
 
+.hero-slide .hero-img-rise {
+  object-position: center 85%;
+}
+
 .hero-slider::after {
   content: '';
   position: absolute;
@@ -1116,11 +1120,17 @@ body.leaving {
 
 /* Project page: блок «Наступний проєкт» */
 .next-project-section {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
   padding: 100px 16px 16px;
   background-color: #F2F2F2;
 }
 
 .next-project {
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -1141,9 +1151,18 @@ body.leaving {
 .next-project-media {
   position: relative;
   overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   aspect-ratio: 1408 / 640;
-  min-height: 260px;
   background-color: #E5D8CF;
+}
+
+/* min-height + aspect-ratio растягивал блок по ширине и давал горизонтальный скролл на мобиле */
+@media (max-width: 700px) {
+  .next-project-media {
+    aspect-ratio: 4 / 3;
+  }
 }
 
 .next-project-media img {
