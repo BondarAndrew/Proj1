@@ -1091,10 +1091,10 @@ body.leaving {
   margin-bottom: 13px;
 }
 
-/* Project page: галерея фотографий (вертикальные парами, wide — на всю ширину) */
+/* Project page: галерея фотографий (по умолчанию пары, wide — на всю ширину, third — по три в ряд) */
 .project-gallery {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 12px;
   padding: 0 16px;
   background-color: #F2F2F2;
@@ -1106,6 +1106,7 @@ body.leaving {
 
 .project-photo {
   display: block;
+  grid-column: span 3;
   width: 100%;
   height: auto;
   aspect-ratio: 696 / 800;
@@ -1116,6 +1117,23 @@ body.leaving {
 .project-photo.wide {
   grid-column: 1 / -1;
   aspect-ratio: 1408 / 800;
+}
+
+.project-photo.third {
+  grid-column: span 2;
+  aspect-ratio: 2 / 3;
+}
+
+.project-photo.r45 {
+  aspect-ratio: 4 / 5;
+}
+
+.project-photo.r23 {
+  aspect-ratio: 2 / 3;
+}
+
+.project-photo.r1610 {
+  aspect-ratio: 16 / 10;
 }
 
 /* Project page: блок «Наступний проєкт» */
@@ -1775,6 +1793,11 @@ body.leaving {
 
   .project-about-text {
     margin-top: 19px;
+  }
+
+  .project-photo,
+  .project-photo.third {
+    grid-column: auto;
   }
 
   .project-gallery {
