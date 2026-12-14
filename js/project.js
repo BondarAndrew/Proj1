@@ -152,13 +152,14 @@ const PROJECTS = {
   }
 };
 
-const PROJECT_ORDER = ['rise', 'lapki', 'grace', 'hs002', 'shidnytsia', 'p55', 'f001', 'p22', 'kandinsky'];
+const PROJECT_ORDER = ['rise', 'lapki', 'grace', 'hs002', 'f001'];
 
 (function () {
   const id = new URLSearchParams(window.location.search).get('id');
   const project = Object.prototype.hasOwnProperty.call(PROJECTS, id) ? PROJECTS[id] : null;
 
-  if (!project) {
+  // Проєкти, яких немає в PROJECT_ORDER, приховані (дані лишаються вище)
+  if (!project || PROJECT_ORDER.indexOf(id) === -1) {
     window.location.replace('404.html');
     return;
   }
