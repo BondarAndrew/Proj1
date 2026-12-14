@@ -41,8 +41,8 @@ const currentCounter = counterEl && counterEl.querySelector('.current');
 if (heroSliderEl && counterEl && captionEl && currentCounter && typeof Swiper !== 'undefined') {
   const captions = [
     'RISE Café <span class="arrow">→</span>',
-    'Квартира у ЖК «Кандинський» <span class="arrow">→</span>',
-    'Приватний будинок у Східниці <span class="arrow">→</span>'
+    'Lapki <span class="arrow">→</span>',
+    'HS_002 <span class="arrow">→</span>'
   ];
 
   new Swiper(heroSliderEl, {

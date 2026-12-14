@@ -230,6 +230,10 @@ main {
   object-position: center 85%;
 }
 
+.hero-slide .hero-img-hs002 {
+  object-position: 50% 54%;
+}
+
 .hero-slider::after {
   content: '';
   position: absolute;
@@ -1134,6 +1138,10 @@ body.leaving {
 
 .project-photo.r1610 {
   aspect-ratio: 16 / 10;
+}
+
+.project-photo.r169 {
+  aspect-ratio: 16 / 9;
 }
 
 /* Project page: блок «Наступний проєкт» */
